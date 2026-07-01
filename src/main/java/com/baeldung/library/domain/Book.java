@@ -1,30 +1,53 @@
 package com.baeldung.library.domain;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.validation.constraints.NotNull;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import com.baeldung.library.domain.base.AbstractIdentifiedAndAuditedEntity;
 
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
-@Data
+/**
+ * Book entity
+ *
+ * @author norbert.barocsi
+ * @since 0.1.0
+ */
 @Entity
-public class Book {
+@Table(name = "BOOK")
+public class Book extends AbstractIdentifiedAndAuditedEntity {
 
-    @Id
-    @GeneratedValue
-    private long id;
-
+    /**
+     * ISBN code
+     */
     @NotNull
+    @Size(max = 20)
+    @Column(name = "ISBN", nullable = false, length = 20)
     private String isbn;
 
+    /**
+     * Book title
+     */
     @NotNull
+    @Size(max = 255)
+    @Column(name = "TITLE", nullable = false)
     private String title;
+
+    public String getIsbn() {
+        return isbn;
+    }
+
+    public void setIsbn(String isbn) {
+        this.isbn = isbn;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
 
 }

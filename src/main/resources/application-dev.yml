@@ -1,0 +1,35 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:library;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: root
+    password: admin
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  liquibase:
+    change-log: classpath:liquibase/changelog/db.changelog-dev-master.xml
+  jpa:
+    properties:
+      hibernate:
+        generate_statistics: true
+        format_sql: true
+
+library:
+  security:
+    users:
+      - username: admin
+        password: admin
+        roles:
+          - ADMIN
+      - username: user
+        password: user
+        roles:
+          - USER
+
+logging:
+  level:
+    liquibase: INFO
+    org.hibernate.SQL: WARN
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE

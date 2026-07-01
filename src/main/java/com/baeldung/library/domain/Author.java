@@ -1,34 +1,89 @@
 package com.baeldung.library.domain;
 
+import com.baeldung.library.domain.base.AbstractIdentifiedAndAuditedEntity;
+import com.baeldung.library.domain.enums.OriginCountry;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
-import javax.persistence.CascadeType;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.OneToMany;
-import javax.validation.constraints.NotNull;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
-@Data
+/**
+ * Author entity
+ *
+ * @author norbert.barocsi
+ * @since 0.1.0
+ */
 @Entity
-public class Author {
+@Table(name = "AUTHOR")
+public class Author extends AbstractIdentifiedAndAuditedEntity {
 
-    @Id
-    @GeneratedValue
-    private long id;
-
+    /**
+     * Name
+     */
     @NotNull
+    @Size(max = 150)
+    @Column(name = "NAME", nullable = false, length = 150)
     private String name;
 
-    @OneToMany(cascade = CascadeType.ALL)
-    private List<Book> books;
+    /**
+     * Birth date
+     */
+    @NotNull
+    @Column(name = "BIRTH_DATE")
+    private LocalDate birthDate;
+
+    /**
+     * Origin country
+     */
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    @Column(name = "ORIGIN_COUNTRY")
+    private OriginCountry originCountry;
+
+    /**
+     * Book links
+     */
+    @OneToMany(mappedBy = "author")
+    private List<AuthorBook> authorBooks = new ArrayList<>();
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public LocalDate getBirthDate() {
+        return birthDate;
+    }
+
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
+    }
+
+    public OriginCountry getOriginCountry() {
+        return originCountry;
+    }
+
+    public void setOriginCountry(OriginCountry originCountry) {
+        this.originCountry = originCountry;
+    }
+
+    public List<AuthorBook> getAuthorBooks() {
+        return authorBooks;
+    }
+
+    public void setAuthorBooks(List<AuthorBook> authorBooks) {
+        this.authorBooks = authorBooks;
+    }
 
 }
