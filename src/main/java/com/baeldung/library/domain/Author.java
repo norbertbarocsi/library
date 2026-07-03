@@ -1,7 +1,5 @@
 package com.baeldung.library.domain;
 
-import com.baeldung.library.domain.base.AbstractIdentifiedAndAuditedEntity;
-import com.baeldung.library.domain.enums.OriginCountry;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -14,6 +12,9 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+
+import com.baeldung.library.domain.base.AbstractIdentifiedAndAuditedEntity;
+import com.baeldung.library.domain.enums.OriginCountry;
 
 /**
  * Author entity
@@ -34,7 +35,7 @@ public class Author extends AbstractIdentifiedAndAuditedEntity {
     private String name;
 
     /**
-     * Birth date
+     * Birthdate
      */
     @NotNull
     @Column(name = "BIRTH_DATE")
@@ -49,7 +50,7 @@ public class Author extends AbstractIdentifiedAndAuditedEntity {
     private OriginCountry originCountry;
 
     /**
-     * Book links
+     * AuthorBook relations for Books
      */
     @OneToMany(mappedBy = "author")
     private List<AuthorBook> authorBooks = new ArrayList<>();

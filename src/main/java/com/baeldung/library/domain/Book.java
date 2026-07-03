@@ -1,7 +1,11 @@
 package com.baeldung.library.domain;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -34,6 +38,12 @@ public class Book extends AbstractIdentifiedAndAuditedEntity {
     @Column(name = "TITLE", nullable = false)
     private String title;
 
+    /**
+     * AuthorBook relations for Authors
+     */
+    @OneToMany(mappedBy = "book")
+    private List<AuthorBook> authorBooks = new ArrayList<>();
+
     public String getIsbn() {
         return isbn;
     }
@@ -48,6 +58,14 @@ public class Book extends AbstractIdentifiedAndAuditedEntity {
 
     public void setTitle(String title) {
         this.title = title;
+    }
+
+    public List<AuthorBook> getAuthorBooks() {
+        return authorBooks;
+    }
+
+    public void setAuthorBooks(List<AuthorBook> authorBooks) {
+        this.authorBooks = authorBooks;
     }
 
 }

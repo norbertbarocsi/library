@@ -31,5 +31,6 @@ library:
 logging:
   level:
     liquibase: INFO
-    org.hibernate.SQL: WARN
+    com.baeldung.library: DEBUG
+    org.hibernate.SQL: DEBUG
     org.hibernate.type.descriptor.sql.BasicBinder: TRACE

@@ -1,15 +1,12 @@
 package com.baeldung.library.dto.author;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
-
-import com.baeldung.library.domain.enums.OriginCountry;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+
+import com.baeldung.library.domain.enums.OriginCountry;
 
 /**
  * Author creation request data
@@ -38,11 +35,6 @@ public class AuthorCreateRequest {
     @NotNull
     private OriginCountry originCountry;
 
-    /**
-     * Linked book identifiers
-     */
-    private List<UUID> bookIds = new ArrayList<>();
-
     public String getName() {
         return name;
     }
@@ -65,13 +57,5 @@ public class AuthorCreateRequest {
 
     public void setOriginCountry(OriginCountry originCountry) {
         this.originCountry = originCountry;
-    }
-
-    public List<UUID> getBookIds() {
-        return bookIds;
-    }
-
-    public void setBookIds(List<UUID> bookIds) {
-        this.bookIds = bookIds;
     }
 }

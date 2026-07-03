@@ -16,3 +16,8 @@ spring:
 logging:
   level:
     org.springframework.data.rest.webmvc: WARN
+
+library:
+  logging:
+    request:
+      enabled: true

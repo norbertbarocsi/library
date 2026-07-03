@@ -6,18 +6,18 @@ package com.baeldung.library.dto.author;
  * @author norbert.barocsi
  * @since 0.1.0
  */
-public class AuthorQueryResponse extends AuthorResponse {
+public class AuthorQueryResponse extends AuthorWithBooksResponse {
 
     /**
      * Number of books written by the author
      */
-    private long bookCount;
+    private Integer bookCount;
 
-    public long getBookCount() {
+    public Integer getBookCount() {
         return bookCount;
     }
 
-    public void setBookCount(long bookCount) {
+    public void setBookCount(Integer bookCount) {
         this.bookCount = bookCount;
     }
 }

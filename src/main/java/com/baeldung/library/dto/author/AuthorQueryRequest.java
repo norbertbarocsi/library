@@ -2,10 +2,13 @@ package com.baeldung.library.dto.author;
 
 import java.time.LocalDate;
 
-import com.baeldung.library.domain.enums.OriginCountry;
-
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
+
+import com.baeldung.library.domain.enums.OriginCountry;
+import com.baeldung.library.dto.common.PagingType;
 
 /**
  * Author query request data
@@ -32,10 +35,23 @@ public class AuthorQueryRequest {
     private OriginCountry originCountry;
 
     /**
-     * Book count filter
+     * Min book count
      */
     @PositiveOrZero
-    private Integer bookCount;
+    private Integer minBookCount;
+
+    /**
+     * Max book count
+     */
+    @PositiveOrZero
+    private Integer maxBookCount;
+
+    /**
+     * Paging data
+     */
+    @Valid
+    @NotNull
+    private PagingType pagingType;
 
     public String getName() {
         return name;
@@ -61,11 +77,27 @@ public class AuthorQueryRequest {
         this.originCountry = originCountry;
     }
 
-    public Integer getBookCount() {
-        return bookCount;
+    public Integer getMinBookCount() {
+        return minBookCount;
     }
 
-    public void setBookCount(Integer bookCount) {
-        this.bookCount = bookCount;
+    public void setMinBookCount(Integer minBookCount) {
+        this.minBookCount = minBookCount;
+    }
+
+    public Integer getMaxBookCount() {
+        return maxBookCount;
+    }
+
+    public void setMaxBookCount(Integer maxBookCount) {
+        this.maxBookCount = maxBookCount;
+    }
+
+    public PagingType getPagingType() {
+        return pagingType;
+    }
+
+    public void setPagingType(PagingType pagingType) {
+        this.pagingType = pagingType;
     }
 }

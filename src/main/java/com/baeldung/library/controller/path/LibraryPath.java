@@ -21,12 +21,12 @@ public final class LibraryPath {
     /**
      * Library identifier path variable name
      */
-    public static final String LIBRARY_ID_VARIABLE = "libraryId";
+    public static final String AUTHOR_ID_VARIABLE = "authorId";
 
     /**
      * Library identifier path segment
      */
-    public static final String LIBRARY_ID = "/{" + LIBRARY_ID_VARIABLE + "}";
+    public static final String AUTHOR_ID = "/{" + AUTHOR_ID_VARIABLE + "}";
 
     /**
      * Query action path

@@ -1,9 +1,10 @@
 package com.baeldung.library.controller;
 
-import java.net.URI;
-import java.util.List;
 import java.util.UUID;
 
+import jakarta.validation.Valid;
+
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -14,7 +15,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.baeldung.library.controller.path.LibraryPath;
 import com.baeldung.library.dto.author.AuthorCreateRequest;
@@ -22,9 +22,10 @@ import com.baeldung.library.dto.author.AuthorQueryRequest;
 import com.baeldung.library.dto.author.AuthorQueryResponse;
 import com.baeldung.library.dto.author.AuthorResponse;
 import com.baeldung.library.dto.author.AuthorUpdateRequest;
+import com.baeldung.library.dto.author.AuthorWithBooksResponse;
+import com.baeldung.library.dto.common.PageResponse;
+import com.baeldung.library.service.AuthorQueryService;
 import com.baeldung.library.service.AuthorService;
-
-import jakarta.validation.Valid;
 
 /**
  * REST controller for author operations
@@ -37,22 +38,24 @@ import jakarta.validation.Valid;
 public class AuthorController {
 
     private final AuthorService authorService;
+    private final AuthorQueryService authorQueryService;
 
-    public AuthorController(final AuthorService authorService) {
+    public AuthorController(AuthorService authorService, AuthorQueryService authorQueryService) {
         this.authorService = authorService;
+        this.authorQueryService = authorQueryService;
     }
 
     /**
      * Returns an author by identifier
      *
-     * @param libraryId
+     * @param authorId
      *            author identifier
      * @return author response data
-    */
-    @GetMapping(LibraryPath.LIBRARY_ID)
+     */
+    @GetMapping(LibraryPath.AUTHOR_ID)
     @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
-    public AuthorResponse getAuthorByLibraryId(@PathVariable(LibraryPath.LIBRARY_ID_VARIABLE) UUID libraryId) {
-        return authorService.getAuthorByLibraryId(libraryId);
+    public ResponseEntity<AuthorWithBooksResponse> getAuthorByAuthorId(@PathVariable UUID authorId) {
+        return ResponseEntity.ok(authorService.getAuthorByAuthorId(authorId));
     }
 
     /**
@@ -61,48 +64,41 @@ public class AuthorController {
      * @param request
      *            author creation data
      * @return created author response data
-    */
+     */
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<AuthorResponse> postCreateAuthor(@Valid @RequestBody AuthorCreateRequest request) {
-        final AuthorResponse response = authorService.createAuthor(request);
-        final URI location = ServletUriComponentsBuilder.fromCurrentRequest()
-                .path(LibraryPath.LIBRARY_ID)
-                .buildAndExpand(response.getId())
-                .toUri();
-
-        return ResponseEntity.created(location).body(response);
+        AuthorResponse authorResponse = authorService.createAuthor(request);
+        return ResponseEntity.ok(authorResponse);
     }
 
     /**
      * Updates an author
      *
-     * @param libraryId
+     * @param authorId
      *            author identifier
      * @param request
      *            author update data
      * @return updated author response data
-    */
-    @PutMapping(LibraryPath.LIBRARY_ID)
+     */
+    @PutMapping(LibraryPath.AUTHOR_ID)
     @PreAuthorize("hasRole('ADMIN')")
-    public AuthorResponse putUpdateAuthorByLibraryId(
-            @PathVariable(LibraryPath.LIBRARY_ID_VARIABLE) UUID libraryId,
-            @Valid @RequestBody AuthorUpdateRequest request) {
-        return authorService.updateAuthorByLibraryId(libraryId, request);
+    public ResponseEntity<AuthorResponse> putUpdateAuthorByAuthorId(@PathVariable UUID authorId, @Valid @RequestBody AuthorUpdateRequest request) {
+        AuthorResponse authorResponse = authorService.updateAuthorByAuthorId(authorId, request);
+        return ResponseEntity.ok(authorResponse);
     }
 
     /**
      * Deletes an author
      *
-     * @param libraryId
+     * @param authorId
      *            author identifier
      * @return empty response
-    */
-    @DeleteMapping(LibraryPath.LIBRARY_ID)
+     */
+    @DeleteMapping(LibraryPath.AUTHOR_ID)
     @PreAuthorize("hasRole('ADMIN')")
-    public ResponseEntity<Void> deleteAuthorByLibraryId(
-            @PathVariable(LibraryPath.LIBRARY_ID_VARIABLE) UUID libraryId) {
-        authorService.deleteAuthorByLibraryId(libraryId);
+    public ResponseEntity<Void> deleteAuthorByAuthorId(@PathVariable UUID authorId) {
+        authorService.deleteAuthorByAuthorId(authorId);
         return ResponseEntity.noContent().build();
     }
 
@@ -111,11 +107,12 @@ public class AuthorController {
      *
      * @param request
      *            author query filters
-     * @return author query response list
-    */
+     * @return paged author query response data
+     */
     @PostMapping(LibraryPath.QUERY)
     @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
-    public List<AuthorQueryResponse> postQueryAuthors(@Valid @RequestBody AuthorQueryRequest request) {
-        return authorService.queryAuthors(request);
+    public ResponseEntity<PageResponse<AuthorQueryResponse>> postQueryAuthors(@Valid @RequestBody AuthorQueryRequest request) {
+        Page<AuthorQueryResponse> response = authorQueryService.queryAuthors(request);
+        return ResponseEntity.ok(PageResponse.from(response));
     }
 }

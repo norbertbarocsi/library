@@ -1,12 +1,9 @@
 package com.baeldung.library.dto.author;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.UUID;
 
 import com.baeldung.library.domain.enums.OriginCountry;
-import com.baeldung.library.dto.book.BookResponse;
 
 /**
  * Author response data
@@ -35,11 +32,6 @@ public class AuthorResponse {
      * Origin country
      */
     private OriginCountry originCountry;
-
-    /**
-     * Books written by the author
-     */
-    private List<BookResponse> books = new ArrayList<>();
 
     public UUID getId() {
         return id;
@@ -71,13 +63,5 @@ public class AuthorResponse {
 
     public void setOriginCountry(OriginCountry originCountry) {
         this.originCountry = originCountry;
-    }
-
-    public List<BookResponse> getBooks() {
-        return books;
-    }
-
-    public void setBooks(List<BookResponse> books) {
-        this.books = books;
     }
 }
