@@ -19,12 +19,12 @@ public final class LibraryPath {
     public static final String AUTHORS = API + "/authors";
 
     /**
-     * Library identifier path variable name
+     * Author identifier path variable name
      */
     public static final String AUTHOR_ID_VARIABLE = "authorId";
 
     /**
-     * Library identifier path segment
+     * Author identifier path segment
      */
     public static final String AUTHOR_ID = "/{" + AUTHOR_ID_VARIABLE + "}";
 

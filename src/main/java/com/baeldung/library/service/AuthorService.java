@@ -39,10 +39,7 @@ public class AuthorService {
     private final AuthorBookRepository authorBookRepository;
     private final AuthorMapper authorMapper;
 
-    public AuthorService(
-            AuthorRepository authorRepository,
-            AuthorBookRepository authorBookRepository,
-            AuthorMapper authorMapper) {
+    public AuthorService(AuthorRepository authorRepository, AuthorBookRepository authorBookRepository, AuthorMapper authorMapper) {
         this.authorRepository = authorRepository;
         this.authorBookRepository = authorBookRepository;
         this.authorMapper = authorMapper;

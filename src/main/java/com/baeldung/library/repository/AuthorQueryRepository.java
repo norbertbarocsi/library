@@ -2,7 +2,6 @@ package com.baeldung.library.repository;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import java.util.UUID;
 
 import jakarta.persistence.EntityManager;
@@ -18,6 +17,7 @@ import jakarta.persistence.criteria.Selection;
 import jakarta.persistence.criteria.Subquery;
 
 import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -158,11 +158,9 @@ public class AuthorQueryRepository {
     private List<Predicate> getPredicates(CriteriaBuilder cb, Root<Author> root, AuthorQueryRequest request) {
         List<Predicate> predicates = new ArrayList<>();
 
-        if (request.getName() != null && !request.getName().isBlank()) {
-            predicates.add(
-                    cb.like(
-                            cb.lower(root.get(Author_.name)),
-                            "%" + request.getName().toLowerCase() + "%"));
+        String name = request.getName();
+        if (StringUtils.isNotBlank(name)) {
+            predicates.add(cb.like(cb.lower(root.get(Author_.name)), "%" + name.toLowerCase() + "%"));
         }
 
         if (request.getBirthDate() != null) {

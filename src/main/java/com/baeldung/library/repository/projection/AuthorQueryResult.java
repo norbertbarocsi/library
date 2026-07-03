@@ -22,10 +22,6 @@ import com.baeldung.library.domain.enums.OriginCountry;
  * @author norbert.barocsi
  * @since 0.1.0
  */
-public record AuthorQueryResult(
-        UUID authorId,
-        String name,
-        LocalDate birthDate,
-        OriginCountry originCountry,
-        Long bookCount) {
+public record AuthorQueryResult(UUID authorId, String name, LocalDate birthDate, OriginCountry originCountry, Long bookCount) {
+
 }
