@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.31.xsd">
+
+    <changeSet id="003-create-author-book-table" author="norbert.barocsi" labels="0.1.0">
+        <comment>Create author-book relation table</comment>
+        <createTable tableName="AUTHOR_BOOK" remarks="Author - Book link entity">
+            <column name="X_ID" type="UUID" remarks="Unique identifier">
+                <constraints primaryKey="true" primaryKeyName="pk_author_book" nullable="false"/>
+            </column>
+            <column name="AUTHOR_ID" type="UUID" remarks="Linked author">
+                <constraints nullable="false"/>
+            </column>
+            <column name="BOOK_ID" type="UUID" remarks="Linked book">
+                <constraints nullable="false"/>
+            </column>
+            <column name="X_CREATED_AT" type="TIMESTAMP WITH TIME ZONE" remarks="Creation timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="X_LAST_MODIFIED_AT" type="TIMESTAMP WITH TIME ZONE" remarks="Last modification timestamp">
+                <constraints nullable="false"/>
+            </column>
+            <column name="X_VERSION" type="BIGINT" remarks="Revision counter">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addUniqueConstraint
+                tableName="AUTHOR_BOOK"
+                columnNames="AUTHOR_ID, BOOK_ID"
+                constraintName="uk_author_book_author_id_book_id"/>
+
+        <addForeignKeyConstraint
+                baseTableName="AUTHOR_BOOK"
+                baseColumnNames="AUTHOR_ID"
+                constraintName="fk_author_book_author"
+                referencedTableName="AUTHOR"
+                referencedColumnNames="X_ID"/>
+
+        <addForeignKeyConstraint
+                baseTableName="AUTHOR_BOOK"
+                baseColumnNames="BOOK_ID"
+                constraintName="fk_author_book_book"
+                referencedTableName="BOOK"
+                referencedColumnNames="X_ID"/>
+    </changeSet>
+
+</databaseChangeLog>
